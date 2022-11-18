@@ -9,8 +9,7 @@ int main()
     int n,a,x,y;
     scanf("%d", &n);
   	// Complete the code to print the pattern.
-    a=n;
-    for(n;n>0;n--){
+    for(a=n;n>0;n--){
         if(n != a){
             for(y=a;y>n;y--){
                 printf("%d ",y);
@@ -26,7 +25,7 @@ int main()
         }
         printf("\n");
     }
-    for(n+=2;n<=a;n++){
+    for(n=2;n<=a;n++){
         if(n != a){
             for(y=a;y>n;y--){
                 printf("%d ",y);
