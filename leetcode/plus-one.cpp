@@ -17,12 +17,8 @@ public:
             }
             else{
                 digits[0]=1;
-                int temp=digits[1];
-                digits[1]=0;
-                for(int i=2;i<digits.size();i++){
-                    int temp2=digits[i];
-                    digits[i]=temp;
-                    temp=temp2;
+                for(int i=1;i<digits.size();i++){
+                    digits[i]=0;
                 }
             }
             digits.push_back(0);
