@@ -7,6 +7,7 @@ public:
             if(nums[i]==n){
                 n++;
             }
+            if(nums[i]>n) break;
         }
         return n;
     }
