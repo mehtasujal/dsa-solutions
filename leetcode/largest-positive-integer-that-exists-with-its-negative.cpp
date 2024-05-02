@@ -1,16 +1,14 @@
 class Solution {
 public:
     int findMaxK(vector<int>& nums) {
-        sort(nums.begin(),nums.end());
-        int n=nums.size();
-        int j=0;
-        for(int i=nums.size()-1;i>=0;i--){
-            while(i>j){
-                if(nums[i]==(-1*nums[j])) return nums[i];
-                if(abs(nums[j])<nums[i]) break;
-                j++;
-            }
-            if(j>i) break;
+        unordered_map<int,int> map;
+        for(int i=0;i<nums.size();i++){
+            map[nums[i]]++;
+        }
+        sort(nums.begin(),nums.end(),greater<int>());
+        for(int i=0;i<nums.size();i++){
+            if(nums[i]>0 && map[-1*nums[i]]>0) return nums[i];
+            if(nums[i]<0) break;
         }
         return -1;
     }
