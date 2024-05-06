@@ -4,6 +4,7 @@ public:
         int count=0;
         for(int i=2;i<n;i++){
             if(n%i==0) count++;
+            if(count>1) break;
         }
         if(count==1) return true;
         return false;
