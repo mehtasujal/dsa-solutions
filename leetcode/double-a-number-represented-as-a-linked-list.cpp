@@ -18,8 +18,6 @@ public:
         head->next=doubleIt(head->next);
         head->val=(head->val*2)+carry;
         carry=head->val/10;
-        // if(head->value>9) carry=1;
-        // else carry=0;
         head->val%=10;
         if(temp==head && carry){
             ListNode* newnode=new ListNode(1,head);
