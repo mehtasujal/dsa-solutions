@@ -21,7 +21,7 @@ public:
         head->val%=10;
         if(temp==head && carry){
             ListNode* newnode=new ListNode(1,head);
-            head=newnode;
+            return newnode;
         }
         return head;
     }
