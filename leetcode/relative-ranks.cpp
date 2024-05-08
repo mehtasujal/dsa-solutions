@@ -45,15 +45,8 @@ public:
         for(int i=0;i<score.size();i++){
             map[score[i]]=i;
         }
-        for(int i=0;i<score.size();i++){
-            cout<<i<<" "<<map[score[i]]<<" "<<score[i]<<endl;
-        }
-        cout<<endl;
         sort(score.begin(),score.end(),greater<int>());
         vector<string> ans(score.size());
-        for(int i=0;i<score.size();i++){
-            cout<<i<<" "<<map[score[i]]<<" "<<score[i]<<endl;
-        }
         for(int i=0;i<score.size();i++){
             if(i==0){
                 ans[map[score[i]]]="Gold Medal";
