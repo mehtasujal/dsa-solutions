@@ -1,20 +1,41 @@
 class Solution {
 public:
     vector<string> findRelativeRanks(vector<int>& score) {
-        vector<int> rank;
-        vector<string> prize;
-        for(int i=0;i<score.size();i++) rank.push_back(score[i]);
-        sort(rank.begin(),rank.end(),greater<int>());
-        int num;
-        for(int i=0;i<score.size();i++){
-            num=find(rank.begin(),rank.end(),score[i])-rank.begin();
-            if(num<3){
-                if(num==0) prize.push_back("Gold Medal");
-                else if(num==1) prize.push_back("Silver Medal");
-                else prize.push_back("Bronze Medal");
+        // vector<int> rank;
+        // vector<string> prize;
+        // for(int i=0;i<score.size();i++) rank.push_back(score[i]);
+        // sort(rank.begin(),rank.end(),greater<int>());
+        // int num;
+        // for(int i=0;i<score.size();i++){
+        //     num=find(rank.begin(),rank.end(),score[i])-rank.begin();
+        //     if(num<3){
+        //         if(num==0) prize.push_back("Gold Medal");
+        //         else if(num==1) prize.push_back("Silver Medal");
+        //         else prize.push_back("Bronze Medal");
+        //     }
+        //     else prize.push_back(to_string(num+1));
+        // }
+        // return prize;
+        int n=score.size();
+        vector<int> arr;
+        int pos=0;
+        while(pos<n){
+            int count=1;
+            for(int i=0;i<score.size();i++){
+                if(score[pos]<score[i]) count++;
             }
-            else prize.push_back(to_string(num+1));
+            arr.push_back(count);
+            pos++;
         }
-        return prize;
+        vector<string> ans;
+        for(int i=0;i<n;i++){
+            if(arr[i]<4){
+                if(arr[i]==1) ans.push_back("Gold Medal");
+                else if(arr[i]==2) ans.push_back("Silver Medal");
+                else ans.push_back("Bronze Medal");
+            }
+            else ans.push_back(to_string(arr[i]));
+        }
+        return ans;
     }
 };
