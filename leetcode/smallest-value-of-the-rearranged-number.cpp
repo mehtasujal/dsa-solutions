@@ -1,7 +1,7 @@
 class Solution {
 public:
     long long smallestNumber(long long num) {
-        if(num==0) return 0;
+        if(abs(num)<10) return num;
         bool neg=false;
         if(num<0) neg=true;
         num=abs(num);
