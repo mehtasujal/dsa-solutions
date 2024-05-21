@@ -1,10 +1,15 @@
 class Solution {
 public:
     int firstUniqChar(string s) {
-        unordered_map<char,int> map;
-        for(int i=0;i<s.length();i++) map[s[i]]++;
-        for(int i=0;i<s.length();i++){
-            if(map[s[i]]==1) return i;
+        vector<int> freq(26 , 0);
+        for(char c : s){
+            freq[c - 'a']++;
+        }
+
+        for(int i=0 ; i<s.length() ; i++){
+            if(freq[s[i] - 'a'] == 1){
+                return i;
+            }
         }
         return -1;
     }
