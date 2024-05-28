@@ -1,28 +1,22 @@
-class Solution {
+class Solution {    //Copied And for testing
 public:
     int equalSubstring(string s, string t, int maxCost) {
-        int count=0;
-        vector<int> num;
-        for(int i=0;i<s.length();i++){
-            num.push_back(abs(s[i]-t[i]));
-        }
-        vector<int> ans;
-        for(int i=0;i<s.length();i++){
-            if(num[i]<=maxCost) count=1;
-            int temp=num[i];
-            bool flag=true;
-            for(int j=i+1;j<s.length();j++){
-                temp+=num[j];
-                count++;
-                if(temp>maxCost){
-                    flag=false;
-                    break;
-                }
+        int n = s.size();
+        vector<int> nums(n, 0);
+        for(int i = 0; i < n; i++)
+            nums[i] = abs(s[i] - t[i]);
+        int start = 0, end = 0;
+        int ans = 0;
+        int sum = 0;
+        while(end < n) {
+            sum += nums[end];
+            while(start <= end && sum > maxCost) {
+                sum -= nums[start];
+                start++;
             }
-            if(!flag) count--;
-            ans.push_back(count);
+            ans = max(ans, end - start + 1);
+            end++;
         }
-        sort(ans.begin(),ans.end());
-        return ans[ans.size()-1];
+        return ans;
     }
 };
