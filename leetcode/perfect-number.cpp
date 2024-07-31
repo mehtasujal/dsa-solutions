@@ -6,7 +6,6 @@ public:
             if(num%i==0){
                 count+=num/i;
                 if(num/i != i)  count+=i;
-                cout<<count<<endl;
             }
         }
         if(count/2 ==num) return true;
