@@ -1,21 +1,33 @@
 class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
-        int n = nums.size();
-        vector<int> answer(n, 1);
-        
-        int leftProduct = 1;
-        for (int i = 0; i < n; i++) {
-            answer[i] *= leftProduct;
-            leftProduct *= nums[i];
+        int prod=1;
+        bool flag=false;
+        int countz=0;
+        for(int i=0;i<nums.size();i++){
+            if(nums[i]==0){
+                flag=true;
+                countz++;
+            }
+            else  prod*=nums[i];
         }
-        
-        int rightProduct = 1;
-        for (int i = n - 1; i >= 0; i--) {
-            answer[i] *= rightProduct;
-            rightProduct *= nums[i];
+        vector<int> ans(nums.size());
+        if(countz==1){
+            for(int i=0;i<nums.size();i++){
+                if(nums[i]==0) ans[i]=prod;
+                else ans[i]=0;
+            }
         }
-        
-        return answer;
+        else if(countz==0){
+            for(int i=0;i<nums.size();i++){
+                ans[i]=prod/nums[i];
+            }
+        }
+        else{
+            for(int i=0;i<nums.size();i++){
+                ans[i]=0;
+            }
+        }
+        return ans;
     }
 };
