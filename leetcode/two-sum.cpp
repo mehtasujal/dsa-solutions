@@ -1,16 +1,21 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        unordered_map<int, int> num_map; // map to store numbers and their indices
-        
-        for (int i = 0; i < nums.size(); i++) {
-            int complement = target - nums[i];
-            if (num_map.find(complement) != num_map.end()) {
-                return {num_map[complement], i};
+        vector<int> ans;
+        bool flag=true;
+        for(int i=0;i<nums.size();i++){
+            int temp=nums[i];
+            for(int j=i+1;j<nums.size();j++){
+                int check=target-temp;
+                if(nums[j]==check){
+                    ans.push_back(i);
+                    ans.push_back(j);
+                    flag=false;
+                    break;
+                }
             }
-            num_map[nums[i]] = i;
+            if(!flag) break;
         }
-        
-        throw std::invalid_argument("No two sum solution");
+        return ans;
     }
 };
