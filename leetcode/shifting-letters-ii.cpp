@@ -10,16 +10,6 @@ public:
             memset(calc, 0, n * sizeof(calc[0]));
         for(int i=0;i<shifts.size();i++){
             for(int j=shifts[i][0];j<=shifts[i][1];j++){
-                // if(shifts[i][2]==0){
-                //     int temp=s[j]-'a'-1;
-                //     if(temp==-1) temp=25;
-                //     s[j]=arr[temp];
-                // }
-                // else{
-                //     int temp=s[j]-'a'+1;
-                //     if(temp==26) temp=0;
-                //     s[j]=arr[temp];
-                // }
                 if(shifts[i][2]==0) calc[j]--;
                 else calc[j]++;
             }
