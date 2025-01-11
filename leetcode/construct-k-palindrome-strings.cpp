@@ -1,8 +1,9 @@
 class Solution {
 public:
     bool canConstruct(string s, int k) {
-        vector<int>a(26);
         int n=s.size();
+        if(k>n) return false;
+        vector<int>a(26);
         for(int i=0;i<n;i++){
             a[s[i]-'a']++;
         }
@@ -17,7 +18,6 @@ public:
                 even+=(a[i]/2);
             }
         }
-        if(k>n) return false;
         if(k<odd) return false;
         return true;
     }
