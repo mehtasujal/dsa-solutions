@@ -10,13 +10,7 @@ public:
             if(locked[i]=='0') free++;
             else if(s[i]=='(') open++;
             else if(s[i]==')') close++;
-            if(close>open){
-                if(free){
-                    open++;
-                    free--;
-                }
-                else return false;
-            }
+            if(free<(close-open)) return false;
         }
         if(close==open) return true;
         close=0;
@@ -26,13 +20,7 @@ public:
             if(locked[i]=='0') free++;
             else if(s[i]=='(') open++;
             else if(s[i]==')') close++;
-            if(open>close){
-                if(free){
-                    close++;
-                    free--;
-                }
-                else return false;
-            }
+            if(free<(open-close)) return false;
         }
         return true;
     }
