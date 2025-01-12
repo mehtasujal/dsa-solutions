@@ -4,13 +4,13 @@ public:
         int n=s.size();
         if(k==n) return true;
         if(k>n) return false;
-        unordered_map<char,int> map;
+        vector<int> map(26,0);
         for(int i=0;i<n;i++){
-            map[s[i]]++;
+            map[s[i]-'a']++;
         }
         int odd=0;
-        for(auto it=map.begin();it!=map.end();it++){
-            if(it->second%2!=0) odd++;
+        for(int i=0;i<26;i++){
+            if(map[i]%2!=0) odd++;
         }
         if(odd<=k) return true;
         return false;
