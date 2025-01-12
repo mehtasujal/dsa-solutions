@@ -12,7 +12,6 @@ public:
             else if(s[i]==')') close++;
             if(free<(close-open)) return false;
         }
-        if(close==open) return true;
         close=0;
         open=0;
         free=0;
