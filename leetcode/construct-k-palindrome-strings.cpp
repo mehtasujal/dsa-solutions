@@ -2,23 +2,17 @@ class Solution {
 public:
     bool canConstruct(string s, int k) {
         int n=s.size();
+        if(k==n) return true;
         if(k>n) return false;
-        vector<int>a(26);
+        unordered_map<char,int> map;
         for(int i=0;i<n;i++){
-            a[s[i]-'a']++;
+            map[s[i]]++;
         }
-        int even=0;
         int odd=0;
-        for(int i=0;i<26;i++){
-            if(a[i]%2!=0){
-                odd++;
-                even+=(a[i]-1)/2;
-            }
-            else{
-                even+=(a[i]/2);
-            }
+        for(auto it=map.begin();it!=map.end();it++){
+            if(it->second%2!=0) odd++;
         }
-        if(k<odd) return false;
-        return true;
+        if(odd<=k) return true;
+        return false;
     }
 };
