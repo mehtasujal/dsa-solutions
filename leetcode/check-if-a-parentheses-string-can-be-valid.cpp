@@ -18,6 +18,7 @@ public:
                 else return false;
             }
         }
+        if(close==open) return true;
         close=0;
         open=0;
         free=0;
