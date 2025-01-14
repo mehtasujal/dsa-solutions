@@ -4,18 +4,20 @@ public:
         vector<int> ans;
         unordered_map<int,int> map;
         vector<int> check;
-        int tcount=0;
+        int count=0;
         for(int i=0;i<A.size();i++){
-            int count=0;
             map[A[i]]++;
-            if(A[i]==B[i]) tcount++;
+            if(A[i]==B[i]) count++;
             else check.push_back(B[i]);
             for(int j=0;j<check.size();j++){
                 if(map[check[j]]){
                     count++;
+                    auto ne = remove(check.begin(), check.end(), check[j]);
+                    check.erase(ne,check.end());
+                    j--;
                 }
             }
-            ans.push_back(count+tcount);
+            ans.push_back(count);
         }
         return ans;
     }
