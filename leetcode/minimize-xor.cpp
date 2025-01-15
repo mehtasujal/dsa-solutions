@@ -2,9 +2,8 @@ class Solution {
 public:
     int minimizeXor(int num1, int num2) {
         int set_bits=0;
-        int temp=num2;
-        while(temp){
-            temp=temp&(temp-1);
+        while(num2){
+            num2=num2&(num2-1);
             set_bits++;
         }
         int x=0;
