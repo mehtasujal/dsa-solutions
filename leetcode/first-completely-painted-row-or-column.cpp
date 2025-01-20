@@ -5,41 +5,29 @@ public:
         int m = mat.size();
         int n = mat[0].size();
 
-        unordered_map<int, int> mp;
+        unordered_map<int, pair<int, int>> mp; //stores value to cell-coordinate [i][j]
+
+        for(int i = 0; i < m; i++) {
+            for(int j = 0; j < n; j++) {
+                int val = mat[i][j];
+                mp[val] = {i, j};
+            }
+        }
+
+        vector<int> rowCountPaint(m, 0); //[i] = how many painted in row i
+        vector<int> colCountPaint(n, 0); //[i] = how many painted in col i
 
         for(int i = 0; i < arr.size(); i++) {
             int val = arr[i];
-            mp[val] = i;
-        }
+            auto [row, col] = mp[val];
 
-        int minIndex = INT_MAX;
+            rowCountPaint[row]++;
+            colCountPaint[col]++;
 
-        //check each row one by one
-        for(int row = 0; row < m; row++) {
-            int lastIndex = INT_MIN; //last index in arr when this row will be completely painted
-
-            for(int col = 0; col < n; col++) {
-                int val = mat[row][col];
-                int idx = mp[val];
-                lastIndex = max(lastIndex, idx);
+            if(rowCountPaint[row] == n || colCountPaint[col] == m) {
+                return i;
             }
-
-            minIndex = min(minIndex, lastIndex);
         }
-
-        //check each col one by one
-        for(int col = 0; col < n; col++) {
-            int lastIndex = INT_MIN; //last index in arr when this col will be completely painted
-
-            for(int row = 0; row < m; row++) {
-                int val = mat[row][col];
-                int idx = mp[val];
-                lastIndex = max(lastIndex, idx);
-            }
-
-            minIndex = min(minIndex, lastIndex);
-        }
-        return minIndex;
-
+        return -1;
     }
 };
