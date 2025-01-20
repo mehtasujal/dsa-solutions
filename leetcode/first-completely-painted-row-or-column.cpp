@@ -5,7 +5,7 @@ public:
         int m = mat.size();
         int n = mat[0].size();
 
-        unordered_map<int, pair<int, int>> mp; //stores value to cell-coordinate [i][j]
+        unordered_map<int, pair<int, int>> mp;
 
         for(int i = 0; i < m; i++) {
             for(int j = 0; j < n; j++) {
@@ -14,8 +14,8 @@ public:
             }
         }
 
-        vector<int> rowCountPaint(m, 0); //[i] = how many painted in row i
-        vector<int> colCountPaint(n, 0); //[i] = how many painted in col i
+        vector<int> rowCountPaint(m, 0);
+        vector<int> colCountPaint(n, 0);
 
         for(int i = 0; i < arr.size(); i++) {
             int val = arr[i];
