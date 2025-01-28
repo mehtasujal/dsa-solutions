@@ -9,12 +9,11 @@ public:
         for(int i=0;i<s.length();i++){
             if(checkvow(s[i])) vow.push_back(s[i]);
         }
-        reverse(vow.begin(),vow.end());
-        int j=0;
+        int j=vow.size()-1;
         for(int i=0;i<s.length();i++){
             if(checkvow(s[i])){
                 s[i]=vow[j];
-                j++;
+                j--;
             }
         }
         return s;
