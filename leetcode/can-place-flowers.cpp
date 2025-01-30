@@ -6,7 +6,6 @@ public:
                 if(i>0){
                     if(i==flowerbed.size()-1){
                         if(flowerbed[i-1]==0){
-                            flowerbed[i]=1;
                             n--;
                         }
                     }
