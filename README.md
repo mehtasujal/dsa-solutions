@@ -2,6 +2,8 @@
 
 My accepted solutions from LeetCode and HackerRank, exactly as I submitted them.
 
+**[See them day by day](BY_DATE.md)**
+
 | | Solved |
 |---|---|
 | **LeetCode** | **219** (117 easy, 90 medium, 12 hard) |
